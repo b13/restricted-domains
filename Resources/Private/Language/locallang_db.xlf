@@ -12,6 +12,15 @@
 			<trans-unit id="requireBackendUserLogin.variant.description">
 				<source>While this base variant is active, the frontend only answers requests of logged-in backend users. Everyone else is denied. Use this for editing domains that must not be publicly reachable.</source>
 			</trans-unit>
+			<trans-unit id="allowedIpAddresses">
+				<source>Allowed IP addresses</source>
+			</trans-unit>
+			<trans-unit id="allowedIpAddresses.site.description">
+				<source>Requests from these addresses are answered without a backend login. Comma-separated list of IPv4 and IPv6 addresses, wildcards (192.168.*.*) and CIDR ranges (192.168.0.0/24) included, "*" for any address. A base variant carrying its own list overrules this setting.</source>
+			</trans-unit>
+			<trans-unit id="allowedIpAddresses.variant.description">
+				<source>Requests from these addresses are answered without a backend login while this base variant is active. Comma-separated list of IPv4 and IPv6 addresses, wildcards (192.168.*.*) and CIDR ranges (192.168.0.0/24) included, "*" for any address.</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

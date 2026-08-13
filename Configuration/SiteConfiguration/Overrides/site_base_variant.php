@@ -16,4 +16,15 @@ $GLOBALS['SiteConfiguration']['site_base_variant']['columns']['requireBackendUse
     ],
 ];
 
-$GLOBALS['SiteConfiguration']['site_base_variant']['types']['1']['showitem'] .= ',requireBackendUserLogin';
+$GLOBALS['SiteConfiguration']['site_base_variant']['columns']['allowedIpAddresses'] = [
+    'label' => 'LLL:EXT:restricted_domains/Resources/Private/Language/locallang_db.xlf:allowedIpAddresses',
+    'description' => 'LLL:EXT:restricted_domains/Resources/Private/Language/locallang_db.xlf:allowedIpAddresses.variant.description',
+    'displayCond' => 'FIELD:requireBackendUserLogin:>:0',
+    'config' => [
+        'type' => 'input',
+        'size' => 50,
+        'placeholder' => '192.168.0.0/24, 203.0.113.*',
+    ],
+];
+
+$GLOBALS['SiteConfiguration']['site_base_variant']['types']['1']['showitem'] .= ',requireBackendUserLogin,allowedIpAddresses';

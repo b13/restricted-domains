@@ -10,6 +10,7 @@ This extension closes such a domain for everybody but logged-in backend users.
 ## Features
 
 - Marks a whole site or a single base variant as "backend users only" - right in the site configuration
+- Lets whole networks in without a login: office, VPN or monitoring addresses as an IP list, wildcard or CIDR range
 - Works with a checkbox in the Sites backend module, no TypoScript and no template changes needed
 - Answers denied requests with a `403 Forbidden` (or `404`, if you prefer) and an `X-Robots-Tag: noindex, nofollow` header
 - Ships a small, self-contained "access denied" page that links to the backend, and lets you rebrand it with your own Fluid template
@@ -63,6 +64,39 @@ requireBackendUserLogin: true
 The flag of the base variant that is active for the current request wins. Only if that variant does
 not carry the flag at all - or if no variant matches and the plain base is in use - the site-level
 flag applies. This way a single domain can opt in or out independently of the site.
+
+### Letting IP addresses in without a login
+
+A restricted domain is not only open to logged-in backend users: requests coming from an address in
+`allowedIpAddresses` are answered as well. That covers the office network, a VPN, an uptime monitor
+or a screenshot service - anything that cannot log in but should still see the site.
+
+```yaml
+base: 'https://staging.example.com'
+requireBackendUserLogin: true
+allowedIpAddresses: '192.168.0.0/24, 203.0.113.*, 2001:db8::/32'
+```
+
+The list uses the same notation as everywhere else in TYPO3: comma-separated, IPv4 and IPv6,
+wildcards (`192.168.*.*`), CIDR ranges (`192.168.0.0/24`) and `*` for any address. A YAML list of
+addresses works as well. Base variants carry the setting too, and a list on the active variant
+takes precedence over the one of the site - an empty one, however, falls back to the site instead
+of denying everybody:
+
+```yaml
+baseVariants:
+  -
+    base: 'https://cms.example.com'
+    condition: 'host == "cms.example.com"'
+    requireBackendUserLogin: true
+    allowedIpAddresses: '203.0.113.10'
+```
+
+The address is taken from TYPO3's `NormalizedParams`, so a setup behind a reverse proxy or load
+balancer needs the usual `$GLOBALS['TYPO3_CONF_VARS']['SYS']['reverseProxyIP']` configuration to
+see the real client address - otherwise every visitor arrives with the proxy's address.
+
+Leaving `allowedIpAddresses` empty (the default) means the backend login is the only way in.
 
 ## What a denied request gets
 

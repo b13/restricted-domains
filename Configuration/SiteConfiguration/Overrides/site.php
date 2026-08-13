@@ -16,4 +16,17 @@ $GLOBALS['SiteConfiguration']['site']['columns']['requireBackendUserLogin'] = [
     ],
 ];
 
-$GLOBALS['SiteConfiguration']['site']['palettes']['base']['showitem'] .= ',--linebreak--,requireBackendUserLogin';
+// Lets requests from these addresses pass without a backend login, for example the office network,
+// a VPN or an uptime monitor.
+$GLOBALS['SiteConfiguration']['site']['columns']['allowedIpAddresses'] = [
+    'label' => 'LLL:EXT:restricted_domains/Resources/Private/Language/locallang_db.xlf:allowedIpAddresses',
+    'description' => 'LLL:EXT:restricted_domains/Resources/Private/Language/locallang_db.xlf:allowedIpAddresses.site.description',
+    'displayCond' => 'FIELD:requireBackendUserLogin:>:0',
+    'config' => [
+        'type' => 'input',
+        'size' => 50,
+        'placeholder' => '192.168.0.0/24, 203.0.113.*',
+    ],
+];
+
+$GLOBALS['SiteConfiguration']['site']['palettes']['base']['showitem'] .= ',--linebreak--,requireBackendUserLogin,--linebreak--,allowedIpAddresses';
