@@ -1,0 +1,5 @@
+# cat=basic; type=int+; label=HTTP status code: Status code sent for a denied request. 403 states that the domain exists but is closed, 404 hides it entirely.
+statusCode = 403
+
+# cat=basic; type=string; label=Template root path: Fluid template root path of the "access denied" page. Point this at your own directory holding an AccessDenied.html to rebrand it.
+templateRootPath = EXT:restricted_domains/Resources/Private/Templates/

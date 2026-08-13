@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" product-name="restricted_domains">
+		<header/>
+		<body>
+			<trans-unit id="requireBackendUserLogin">
+				<source>Backend login required</source>
+				<target>Backend-Login erforderlich</target>
+			</trans-unit>
+			<trans-unit id="requireBackendUserLogin.site.description">
+				<source>The frontend of every domain of this site only answers requests of logged-in backend users. A base variant carrying this switch itself overrules this setting.</source>
+				<target>Das Frontend aller Domains dieser Site beantwortet nur Anfragen angemeldeter Backend-Benutzer. Eine Base-Variante, die diesen Schalter selbst setzt, hat Vorrang.</target>
+			</trans-unit>
+			<trans-unit id="requireBackendUserLogin.variant.description">
+				<source>While this base variant is active, the frontend only answers requests of logged-in backend users. Everyone else is denied. Use this for editing domains that must not be publicly reachable.</source>
+				<target>Solange diese Base-Variante aktiv ist, beantwortet das Frontend nur Anfragen angemeldeter Backend-Benutzer. Alle anderen werden abgewiesen. Für Redaktionsdomains gedacht, die nicht öffentlich erreichbar sein sollen.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

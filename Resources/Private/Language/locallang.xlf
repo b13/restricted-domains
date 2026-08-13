@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" product-name="restricted_domains">
+		<header/>
+		<body>
+			<trans-unit id="accessDenied.title">
+				<source>Access restricted</source>
+			</trans-unit>
+			<trans-unit id="accessDenied.headline">
+				<source>Access restricted</source>
+			</trans-unit>
+			<trans-unit id="accessDenied.message">
+				<source>This domain is reserved for editors.</source>
+			</trans-unit>
+			<trans-unit id="accessDenied.loginLink">
+				<source>Log in to the backend</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

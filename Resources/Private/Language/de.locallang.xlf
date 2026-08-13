@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" target-language="de" datatype="plaintext" original="messages" product-name="restricted_domains">
+		<header/>
+		<body>
+			<trans-unit id="accessDenied.title">
+				<source>Access restricted</source>
+				<target>Zugriff eingeschränkt</target>
+			</trans-unit>
+			<trans-unit id="accessDenied.headline">
+				<source>Access restricted</source>
+				<target>Zugriff eingeschränkt</target>
+			</trans-unit>
+			<trans-unit id="accessDenied.message">
+				<source>This domain is reserved for editors.</source>
+				<target>Diese Domain ist der Redaktion vorbehalten.</target>
+			</trans-unit>
+			<trans-unit id="accessDenied.loginLink">
+				<source>Log in to the backend</source>
+				<target>Im Backend anmelden</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>
