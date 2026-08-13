@@ -52,9 +52,16 @@ base: 'https://www.example.com'
 baseVariants:
   -
     base: 'https://cms.example.com'
-    condition: 'applicationContext == "Production" && host == "cms.example.com"'
+    condition: 'applicationContext == "Production/Editing"'
     requireBackendUserLogin: true
 ```
+
+Base variant conditions are evaluated without a request - the variables at hand are
+`applicationContext`, `getenv()` and the other ones TYPO3 offers for site configuration, but not
+the host of the current request. A variant therefore describes the domain of an *environment*
+(the editing instance, staging, local development), not a second domain served by the same
+instance. To close a domain that the very same instance serves next to the public one, restrict
+the site as a whole on that instance, or give the editing instance its own application context.
 
 Restrict the site as a whole, no matter which domain it is served under:
 
@@ -89,7 +96,7 @@ of denying everybody:
 baseVariants:
   -
     base: 'https://cms.example.com'
-    condition: 'host == "cms.example.com"'
+    condition: 'applicationContext == "Production/Editing"'
     requireBackendUserLogin: true
     allowedIpAddresses: '203.0.113.10'
 ```
