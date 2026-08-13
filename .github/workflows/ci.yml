@@ -45,6 +45,13 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # TYPO3 v12.4 has reached the end of community support. Its last public
+          # release (12.4.45) is therefore permanently flagged by advisories that
+          # are only fixed in 12.4.46, which is available to ELTS subscribers
+          # only - so Composer refuses to resolve any installable v12 at all.
+          if [ "${{ matrix.TYPO3 }}" = "12" ]; then
+            composer config policy.advisories.block false
+          fi
           composer require --no-update --no-interaction \
             typo3/cms-core:"^${{ matrix.TYPO3 }}" \
             typo3/cms-fluid:"^${{ matrix.TYPO3 }}" \
