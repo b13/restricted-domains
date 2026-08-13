@@ -1,0 +1,16 @@
+parameters:
+    level: 5
+    paths:
+        - ../Classes
+        - ../Configuration
+        - ../Tests
+    excludePaths:
+        - ../.Build/*
+    # TYPO3 v13.3 introduced the ViewFactory and v14 removed StandaloneView, so one of the two is
+    # always unknown to the TYPO3 version being analysed - which is exactly what TemplateRenderer
+    # is there for. Which of them is missing depends on the version, hence no strict matching.
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        -
+            identifier: class.notFound
+            path: ../Classes/View/TemplateRenderer.php

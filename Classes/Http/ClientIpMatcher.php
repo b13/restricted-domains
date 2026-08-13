@@ -39,13 +39,16 @@ class ClientIpMatcher
      * NormalizedParams already resolves the address behind a reverse proxy according to
      * $TYPO3_CONF_VARS[SYS][reverseProxyIP] and friends, so a load balancer does not turn
      * every visitor into the same allowed address.
+     *
+     * The attribute is set by the "normalized-params-attribute" middleware long before this one,
+     * building it from the request is only a fallback for a stack that dropped it.
      */
     protected function resolveClientIp(ServerRequestInterface $request): string
     {
         $normalizedParams = $request->getAttribute('normalizedParams');
-        if ($normalizedParams instanceof NormalizedParams) {
-            return $normalizedParams->getRemoteAddress();
+        if (!$normalizedParams instanceof NormalizedParams) {
+            $normalizedParams = NormalizedParams::createFromRequest($request);
         }
-        return (string)GeneralUtility::getIndpEnv('REMOTE_ADDR');
+        return $normalizedParams->getRemoteAddress();
     }
 }

@@ -1,3 +1,5 @@
+![CI](https://github.com/b13/restricted-domains/actions/workflows/ci.yml/badge.svg)
+
 # EXT:restricted_domains - Close single domains of a TYPO3 site for the public
 
 A site is often reachable under more than one domain: the public one, plus a CMS/editing domain
@@ -124,6 +126,21 @@ endpoints stay reachable on a restricted domain.
 The extension talks to the view layer through a small adapter, because TYPO3 v13.3 introduced the
 ViewFactory and v14 removed `StandaloneView` - so the "access denied" template renders the same on
 every supported version, including your own template override.
+
+## Running the tests
+
+```bash
+composer install
+composer ci:tests:unit
+typo3DatabaseDriver=pdo_sqlite composer ci:tests:functional
+composer ci:php:cgl
+composer ci:php:stan
+```
+
+The functional tests send real frontend requests through the middleware stack, so they need a
+database - sqlite is the least setup, any other TYPO3-supported database works as well. CI runs
+the whole set against v12, v13 and v14 on the PHP versions each of them supports; the v15 job
+follows once v15 is released.
 
 ## License
 
