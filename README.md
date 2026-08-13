@@ -128,7 +128,7 @@ endpoints stay reachable on a restricted domain.
 
 | Extension version | TYPO3 versions           |
 |-------------------|--------------------------|
-| 1.x               | v12.4, v13, v14, v15     |
+| 0.1.x             | v12.4, v13, v14, v15     |
 
 The extension talks to the view layer through a small adapter, because TYPO3 v13.3 introduced the
 ViewFactory and v14 removed `StandaloneView` - so the "access denied" template renders the same on
