@@ -14,7 +14,7 @@
 	"support": {
 		"issues": "https://github.com/b13/restricted-domains/issues",
 		"source": "https://github.com/b13/restricted-domains",
-		"docs": "https://github.com/b13/restricted-domains#readme"
+		"docs": "https://b13.com/typo3-extensions?utm_source=packagist&utm_medium=referral&utm_campaign=restricted-domains"
 	},
 	"require": {
 		"php": "^8.1",
